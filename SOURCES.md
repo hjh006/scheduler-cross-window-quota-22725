@@ -12,7 +12,10 @@
 
 ## Upstream Terms & Licensing Confirmation Status
 
-- **Code Base License Draft**: MIT License (for all newly authored synthetic benchmark code in this repository, Python 3.12 stdlib runtime under PSF License).
-- **AI Training / Evaluation / Modification Licensing & Public Visibility Status**:
-  - `AUTHORIZATION_STATUS`: **`PENDING_RIGHTSHOLDER_CONFIRMATION`**
-  - Note: Full upstream bid #110410 specification text was supplied via rightsholder summary (full ClawHunt bid record permissions were restricted under builder permissions). Explicit authorization for AI model training, evaluation, derivative modification licensing, and public repository visibility remains **pending confirmation by Simon & PhoenAIx_Codex** prior to any public release or external distribution.
+- **AUTHORIZATION_STATUS**: `CONFIRMED`
+- **Rightsholder confirmation (2026-12-29)**: Simon Huang / PhoenAIx Studio explicitly confirmed publication of this repository and authorized MIT licensing of the original materials they own or have authority to license, including AI training, evaluation, benchmarking and derivative modification. The MIT license is recorded in `LICENSE`. This grant applies only to the independently produced original materials covered by that authority; it does not relicense third-party components or override upstream contractual restrictions. Python 3.12 stdlib and the base container retain their respective original licenses.
+- **Blind trial evidence**: The independently produced candidate and its original replay evidence are preserved under `trial/` (see `trial/ATTEMPT.md`, `trial/engine.py`, and `trial/review.json`). The recorded blind-trial result is 39/44 cases, rubric 88.01/100, 2 blockers; this is distinct from the reference solution and is not a new rerun by the submitting agent.
+- The builder used the coordinator-supplied original bid specification; upstream requirements and any restrictions remain distinct from this original-material grant.
+
+
+The complete immutable file inventory and current SHA-256 digests are in `SHA256SUMS`; original trial records are retained without editing.
