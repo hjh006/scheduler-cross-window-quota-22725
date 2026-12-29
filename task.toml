@@ -1,0 +1,39 @@
+version = "1.0"
+
+[metadata]
+id = "scheduler-cross-window-quota-22725"
+order_id = 22725
+bid_id = 110410
+title = "Fix Cross-Reset-Window Quota Undercounting & Multi-Window Accounting for Long-Running Scheduler Tasks (周期配额在跨界运行时漏记)"
+category = "bug-fixing"
+domain = "orchestrator-scheduler"
+difficulty = "expert"
+language = "python"
+python_min_version = "3.12"
+stdlib_only = true
+tags = [
+  "orchestrator-scheduler",
+  "cross-window-quota",
+  "long-running-tasks",
+  "half-open-intervals",
+  "admission-control",
+  "earliest-schedulable-time",
+  "carryover-cap",
+  "auto-preemption",
+  "idempotency",
+  "bug-fixing"
+]
+
+[verifier]
+timeout_sec = 120.0
+entrypoint = "tests/test.sh"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 2048
+network = false

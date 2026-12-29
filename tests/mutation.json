@@ -1,0 +1,65 @@
+{
+  "description": "10 targeted semantic mutants injected into solution/engine.py to prove 10/10 (100%) mutation kill rate.",
+  "mutants": [
+    {
+      "id": "M01_attribute_segment_to_start_window",
+      "description": "Charge entire cross-window segment to start window (跨窗漏记)",
+      "find": "k_end = _window_index(group, end_ts - 1)\n    result: Dict[int, int] = {}",
+      "replace": "return {k_start: (end_ts - start_ts) * units}\n    k_end = k_start\n    result: Dict[int, int] = {}"
+    },
+    {
+      "id": "M02_inclusive_boundary_overlap_off_by_one",
+      "description": "Add +1 to half-open window overlap breaking reset boundaries",
+      "find": "overlap = min(end_ts, w_end) - max(start_ts, w_start)",
+      "replace": "overlap = min(end_ts, w_end) - max(start_ts, w_start) + 1"
+    },
+    {
+      "id": "M03_ignore_inflight_in_streaming_admission",
+      "description": "Ignore in-flight cross-window usage during streaming submit/resume/resize admission",
+      "find": "committed, inflight, active_ids = _group_usage_maps(group, tasks, ts)\n        snap = _window_snapshot_from_maps(group, committed, inflight, active_ids, w)",
+      "replace": "committed, _inflight, active_ids = _group_usage_maps(group, tasks, ts)\n        snap = _window_snapshot_from_maps(group, committed, {}, active_ids, w)"
+    },
+    {
+      "id": "M04_ignore_concurrent_units_in_quota_headroom",
+      "description": "Check only new task units instead of (concurrent + new) headroom in current window",
+      "find": "required = (conc + add_units) * horizon",
+      "replace": "required = add_units * horizon"
+    },
+    {
+      "id": "M05_naive_next_window_earliest_ts",
+      "description": "Jump to full next window start w_end instead of exact partial-window earliest_schedulable_ts",
+      "find": "t_cand = max(t_cand + 1, w_end - max_slots_k)",
+      "replace": "t_cand = max(t_cand + 1, w_end)"
+    },
+    {
+      "id": "M06_skip_resize_crystallization",
+      "description": "Do not crystallize prior segment rate on mid-flight resize (retroactively re-bills past windows)",
+      "find": "_commit_segment(group, task, task.active_start_ts, ts, task.units)\n                task.active_start_ts = ts",
+      "replace": "pass"
+    },
+    {
+      "id": "M07_disable_event_id_dedup",
+      "description": "Disable idempotent event_id deduplication allowing double-counting",
+      "find": "if ev_id in seen_event_ids:",
+      "replace": "if False and ev_id in seen_event_ids:"
+    },
+    {
+      "id": "M08_close_late_terminal_at_clock",
+      "description": "Close late-reported terminal event at global clock instead of event ts (leaks phantom usage)",
+      "find": "_commit_segment(group, task, task.active_start_ts, ts, task.units)\n                task.active_start_ts = None",
+      "replace": "_commit_segment(group, task, task.active_start_ts, clock, task.units)\n                task.active_start_ts = None"
+    },
+    {
+      "id": "M09_reverse_auto_preempt_victim_priority",
+      "description": "Preempt highest-priority tasks first instead of lowest-priority tasks",
+      "find": "ordered.sort(key=lambda x: x.priority)",
+      "replace": "ordered.sort(key=lambda x: x.priority, reverse=True)"
+    },
+    {
+      "id": "M10_disable_carryover_propagation",
+      "description": "Disable unused-quota carryover propagation across reset windows",
+      "find": "if cap <= 0 or target_window <= group.carryover_start_window:",
+      "replace": "if True or cap <= 0 or target_window <= group.carryover_start_window:"
+    }
+  ]
+}

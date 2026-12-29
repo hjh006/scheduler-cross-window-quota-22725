@@ -1,0 +1,49 @@
+{
+  "initial_ts": 0,
+  "groups": {
+    "group-alpha": {
+      "window_sec": 10,
+      "epoch_offset": 0,
+      "limit_units": 4,
+      "max_concurrent_units": 4,
+      "carryover_cap": 0,
+      "exhaustion_policy": "report"
+    }
+  },
+  "events": [
+    {
+      "event_id": "ev-01",
+      "type": "schedule",
+      "group_id": "group-alpha",
+      "task_id": "job-a",
+      "start": 1,
+      "end": 4,
+      "units": 1
+    },
+    {
+      "event_id": "ev-02",
+      "type": "schedule",
+      "group_id": "group-alpha",
+      "task_id": "job-b",
+      "start": 4,
+      "end": 6,
+      "units": 1
+    },
+    {
+      "event_id": "ev-03",
+      "type": "schedule",
+      "group_id": "group-alpha",
+      "task_id": "job-c",
+      "start": 4,
+      "end": 5,
+      "units": 1
+    },
+    {
+      "event_id": "ev-04",
+      "type": "query_window",
+      "group_id": "group-alpha",
+      "ts": 5,
+      "window_index": 0
+    }
+  ]
+}

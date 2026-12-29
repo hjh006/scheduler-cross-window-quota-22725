@@ -1,0 +1,13 @@
+{
+  "categories": {
+    "core": 0.55,
+    "edge": 0.35,
+    "legacy": 0.10
+  },
+  "rubric_dimensions": {
+    "code_quality": 0.45,
+    "test_quality": 0.30,
+    "modification_scope": 0.15,
+    "code_style": 0.10
+  }
+}

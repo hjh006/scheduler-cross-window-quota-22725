@@ -1,0 +1,18 @@
+cat: /logs/verifier/reward.txt: No such file or directory
+CMD: docker run --rm --network=none -v /home/antigravity/deliveries/scheduler-cross-window-quota-22725:/bench:ro b6-22725:latest bash -c 'mkdir -p /logs/verifier && bash /bench/solution/solve.sh && bash /bench/tests/test.sh /workspace; rc=0; echo REWARD=; exit '
+test_01_single_window_schedule_accept_and_reject_no_leak (test_base.TestSingleWindowQuotaBaseline.test_01_single_window_schedule_accept_and_reject_no_leak) ... ok
+test_02_single_window_schedule_cancel_releases_tail (test_base.TestSingleWindowQuotaBaseline.test_02_single_window_schedule_cancel_releases_tail) ... ok
+test_03_single_window_streaming_submit_and_complete (test_base.TestSingleWindowQuotaBaseline.test_03_single_window_streaming_submit_and_complete) ... ok
+test_04_single_window_concurrency_limit_enforced (test_base.TestSingleWindowQuotaBaseline.test_04_single_window_concurrency_limit_enforced) ... ok
+test_05_single_window_midflight_resize (test_base.TestSingleWindowQuotaBaseline.test_05_single_window_midflight_resize) ... ok
+test_06_single_window_preempt_and_resume (test_base.TestSingleWindowQuotaBaseline.test_06_single_window_preempt_and_resume) ... ok
+test_07_single_window_queries_and_two_groups_isolation (test_base.TestSingleWindowQuotaBaseline.test_07_single_window_queries_and_two_groups_isolation) ... ok
+test_08_sample_json_smoke_and_schema (test_base.TestSingleWindowQuotaBaseline.test_08_sample_json_smoke_and_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+RUNNER RESULT: passed=True cases=44/44 blockers=0 rubric_100=100.0
+REWARD=1
+DOCKER_SOLUTION_EXIT=0

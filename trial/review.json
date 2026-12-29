@@ -1,0 +1,150 @@
+{
+  "candidate": "/home/antigravity/deliveries/scheduler-cross-window-quota-22725/trial",
+  "baseline_passed": true,
+  "evaluation": {
+    "passed": false,
+    "cases_passed": 39,
+    "cases_total": 44,
+    "by_category": {
+      "core": {
+        "passed": 17,
+        "total": 20
+      },
+      "edge": {
+        "passed": 16,
+        "total": 18
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "functional_score": 0.8786,
+    "rubric": {
+      "code_quality": 0.8725,
+      "code_quality_pts": 39.26,
+      "test_quality": 0.9167,
+      "test_quality_pts": 27.5,
+      "modification_scope": 0.75,
+      "modification_scope_pts": 11.25,
+      "code_style": 1.0,
+      "code_style_pts": 10.0,
+      "weighted_total": 0.8801,
+      "weighted_total_100": 88.01
+    },
+    "blocker_count": 2,
+    "blockers": [
+      "B3_REJECTED_QUOTA_LEAK:event_2_earliest_schedulable_ts",
+      "B5_CONSERVATION_AND_LIFECYCLE:auto_preemptions"
+    ],
+    "static_code_quality": {
+      "score": 1.0,
+      "checks": {
+        "stdlib_only": true,
+        "no_bare_except": true,
+        "no_cheat_literals": true,
+        "modular_functions": true,
+        "no_stray_prints": true
+      },
+      "bad_imports": [],
+      "bare_excepts": 0,
+      "function_count": 40,
+      "max_cyclomatic_complexity": 100,
+      "cheat_hits": []
+    },
+    "modification_scope": {
+      "score": 0.75,
+      "checks": {
+        "single_target_file": true,
+        "non_empty_patch": true,
+        "bounded_line_count": false,
+        "preserves_run_entrypoint": true
+      },
+      "lines_total": 1749,
+      "lines_added": 1217,
+      "lines_removed": 104,
+      "disallowed_files": []
+    },
+    "code_style": {
+      "score": 1.0,
+      "checks": {
+        "no_tab_indentation": true,
+        "no_trailing_whitespace": true,
+        "max_line_len_140": true,
+        "has_module_docstring": true,
+        "no_unused_imports": true,
+        "uses_future_annotations": true
+      },
+      "tab_lines": [],
+      "trailing_ws_lines": [],
+      "long_lines": [],
+      "unused_imports": []
+    },
+    "failed_cases": [
+      {
+        "id": "core_13_scheduled_task_midflight_resize_across_windows",
+        "category": "core",
+        "passed": false,
+        "blockers": [
+          "B3_REJECTED_QUOTA_LEAK:event_2_earliest_schedulable_ts"
+        ],
+        "diffs": [
+          "event[2].earliest_schedulable_ts: got=20 exp=None"
+        ]
+      },
+      {
+        "id": "core_16_auto_preempt_hits_ceiling_in_second_window",
+        "category": "core",
+        "passed": false,
+        "blockers": [
+          "B5_CONSERVATION_AND_LIFECYCLE:auto_preemptions"
+        ],
+        "diffs": [
+          "auto_preemptions: got=[{'ts': 110, 'group_id': 't1', 'task_id': 'j1', 'window_index': 1, 'priority': 0, 'units': 2, 'reason': 'window_quota_exhausted'}] exp=[{'ts': 110, 'group_id': 't1', 'task_id': 'j1', 'window': 1, 'reason': 'quota_exhausted'}]"
+        ]
+      },
+      {
+        "id": "core_17_auto_preempt_priority_lifo_taskid_victim_order",
+        "category": "core",
+        "passed": false,
+        "blockers": [
+          "B5_CONSERVATION_AND_LIFECYCLE:auto_preemptions"
+        ],
+        "diffs": [
+          "auto_preemptions: got=[{'ts': 16, 'group_id': 't1', 'task_id': 'low_b', 'window_index': 0, 'priority': 1, 'units': 2, 'reason': 'window_quota_exhausted'}, {'ts': 17, 'group_id': 't1', 'task_id': 'low_a', 'window_index': 0, 'priority': 1, 'units': 2, 'reason': 'window_quota_exhausted'}, {'ts': 17, 'group_id': 't1', 'task_id': 'hi_old', 'window_index': 0, 'priority': 5, 'units': 2, 'reason': 'window_quota_exhausted'}] exp=[{'ts': 16, 'group_id': 't1', 'task_id': 'low_b', 'window': 0, 'reason': 'quota_exhausted'}, {'ts': 17, 'group_id': 't1', 'task_id': 'low_a', 'window': 0, 'reason': 'quota_exhausted'}, {'ts': 17, 'group_id': 't1', 'task_id': 'hi_old', 'window': 0, 'reason': 'quota_exhausted'}]"
+        ]
+      },
+      {
+        "id": "edge_06_zero_unit_task_across_windows_and_auto_preempt",
+        "category": "edge",
+        "passed": false,
+        "blockers": [
+          "B5_CONSERVATION_AND_LIFECYCLE:auto_preemptions"
+        ],
+        "diffs": [
+          "auto_preemptions: got=[{'ts': 15, 'group_id': 't1', 'task_id': 'worker', 'window_index': 0, 'priority': 5, 'units': 2, 'reason': 'window_quota_exhausted'}] exp=[{'ts': 15, 'group_id': 't1', 'task_id': 'worker', 'window': 0, 'reason': 'quota_exhausted'}]"
+        ]
+      },
+      {
+        "id": "edge_12_auto_preempt_indivisible_remainder_floor_division",
+        "category": "edge",
+        "passed": false,
+        "blockers": [
+          "B5_CONSERVATION_AND_LIFECYCLE:auto_preemptions"
+        ],
+        "diffs": [
+          "auto_preemptions: got=[{'ts': 16, 'group_id': 't1', 'task_id': 'odd3', 'window_index': 0, 'priority': 0, 'units': 3, 'reason': 'window_quota_exhausted'}] exp=[{'ts': 16, 'group_id': 't1', 'task_id': 'odd3', 'window': 0, 'reason': 'quota_exhausted'}]"
+        ]
+      }
+    ]
+  },
+  "blind_trial_meta": {
+    "order_id": 22725,
+    "bid_id": 110410,
+    "model": "Antigravity Isolated Blind Subagent (Gemini series)",
+    "subagent_id": "9b537ceecf6132783210392796439c8d",
+    "isolated_workspace": "/tmp/blind_trial_22725",
+    "docker_image": "b6-22725:latest",
+    "host_candidate_exit": 1
+  }
+}

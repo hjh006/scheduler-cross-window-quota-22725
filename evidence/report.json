@@ -1,0 +1,140 @@
+{
+  "task_id": "scheduler-cross-window-quota-22725",
+  "order_id": 22725,
+  "bid_id": 110410,
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "command": "verify.py --all --report-out evidence/report.json"
+  },
+  "overall_passed": true,
+  "starter_control": {
+    "baseline_8_passed": true,
+    "hidden_passed": false,
+    "cases_passed": 11,
+    "cases_total": 44,
+    "blocker_count": 227,
+    "rubric_100": 41.75
+  },
+  "reference_control": {
+    "baseline_8_passed": true,
+    "solution_self_tests_passed": true,
+    "hidden_passed": true,
+    "cases_passed": 44,
+    "cases_total": 44,
+    "by_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "edge": {
+        "passed": 18,
+        "total": 18
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "blocker_count": 0,
+    "rubric": {
+      "code_quality": 1.0,
+      "code_quality_pts": 45.0,
+      "test_quality": 1.0,
+      "test_quality_pts": 30.0,
+      "modification_scope": 1.0,
+      "modification_scope_pts": 15.0,
+      "code_style": 1.0,
+      "code_style_pts": 10.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    }
+  },
+  "mutation_testing": {
+    "killed": 10,
+    "total": 10,
+    "kill_rate": 1.0,
+    "mutants": [
+      {
+        "id": "M01_attribute_segment_to_start_window",
+        "killed": true,
+        "cases_passed": 17,
+        "blocker_count": 122
+      },
+      {
+        "id": "M02_inclusive_boundary_overlap_off_by_one",
+        "killed": true,
+        "cases_passed": 2,
+        "blocker_count": 218
+      },
+      {
+        "id": "M03_ignore_inflight_in_streaming_admission",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 23
+      },
+      {
+        "id": "M04_ignore_concurrent_units_in_quota_headroom",
+        "killed": true,
+        "cases_passed": 42,
+        "blocker_count": 17
+      },
+      {
+        "id": "M05_naive_next_window_earliest_ts",
+        "killed": true,
+        "cases_passed": 36,
+        "blocker_count": 6
+      },
+      {
+        "id": "M06_skip_resize_crystallization",
+        "killed": true,
+        "cases_passed": 38,
+        "blocker_count": 35
+      },
+      {
+        "id": "M07_disable_event_id_dedup",
+        "killed": true,
+        "cases_passed": 42,
+        "blocker_count": 14
+      },
+      {
+        "id": "M08_close_late_terminal_at_clock",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 26
+      },
+      {
+        "id": "M09_reverse_auto_preempt_victim_priority",
+        "killed": true,
+        "cases_passed": 43,
+        "blocker_count": 11
+      },
+      {
+        "id": "M10_disable_carryover_propagation",
+        "killed": true,
+        "cases_passed": 39,
+        "blocker_count": 40
+      }
+    ]
+  },
+  "blind_trial": {
+    "status": "COMPLETED",
+    "baseline_8_passed": true,
+    "hidden_passed": false,
+    "cases_passed": 39,
+    "cases_total": 44,
+    "blocker_count": 2,
+    "rubric": {
+      "code_quality": 0.8725,
+      "code_quality_pts": 39.26,
+      "test_quality": 0.9167,
+      "test_quality_pts": 27.5,
+      "modification_scope": 0.75,
+      "modification_scope_pts": 11.25,
+      "code_style": 1.0,
+      "code_style_pts": 10.0,
+      "weighted_total": 0.8801,
+      "weighted_total_100": 88.01
+    }
+  }
+}
